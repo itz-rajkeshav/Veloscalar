@@ -1,0 +1,854 @@
+{
+  "info": {
+    "_postman_id": "veloscalar-api-collection",
+    "name": "Veloscalar Analytics API",
+    "description": "Complete API test collection for Veloscalar Analytics + Semantic Search System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Home",
+      "item": [
+        {
+          "name": "Home - Server Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "Check if server is running and healthy"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Track Events",
+      "item": [
+        {
+          "name": "Track - Pricing Page View",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_001\",\n  \"event\": \"user viewed pricing page\",\n  \"metadata\": {\n    \"page\": \"/pricing\",\n    \"source\": \"google\",\n    \"session_id\": \"sess_12345\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track a user viewing the pricing page"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Pricing Plan Comparison",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_001\",\n  \"event\": \"user clicked on pricing plan comparison\",\n  \"metadata\": {\n    \"plan\": \"pro\",\n    \"action\": \"compare\",\n    \"comparison_plans\": [\"starter\", \"pro\", \"business\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user comparing pricing plans"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Free Trial Started",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_001\",\n  \"event\": \"user started free trial\",\n  \"metadata\": {\n    \"plan\": \"pro\",\n    \"trial_days\": 14,\n    \"email\": \"user001@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user starting a free trial"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Documentation Browse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_003\",\n  \"event\": \"user browsed documentation\",\n  \"metadata\": {\n    \"section\": \"getting-started\",\n    \"pages_visited\": 5,\n    \"time_spent_minutes\": 12\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user browsing documentation"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Tutorial Video Watched",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_003\",\n  \"event\": \"user watched tutorial video\",\n  \"metadata\": {\n    \"video_id\": \"intro_101\",\n    \"duration_seconds\": 1200,\n    \"completed\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user watching a tutorial video"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Community Forum Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_003\",\n  \"event\": \"user posted in community forum\",\n  \"metadata\": {\n    \"topic\": \"api-integration\",\n    \"replies\": 3,\n    \"upvotes\": 5\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user posting in community forum"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_004\",\n  \"event\": \"user logged in\",\n  \"metadata\": {\n    \"device\": \"mobile\",\n    \"platform\": \"ios\",\n    \"ip_country\": \"US\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user logging in"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Created Dashboard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_004\",\n  \"event\": \"user created dashboard\",\n  \"metadata\": {\n    \"dashboard_id\": \"dash_123\",\n    \"widgets\": 5,\n    \"template\": \"analytics\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user creating a dashboard"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Second User Pricing (user_002)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_002\",\n  \"event\": \"user viewed pricing page\",\n  \"metadata\": {\n    \"page\": \"/pricing\",\n    \"source\": \"direct\",\n    \"device\": \"desktop\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track second user viewing pricing (for behavior comparison)"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Checkout Initiated",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_005\",\n  \"event\": \"user initiated checkout\",\n  \"metadata\": {\n    \"plan\": \"pro\",\n    \"amount\": 99,\n    \"currency\": \"USD\",\n    \"cart_items\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track user initiating checkout"
+          },
+          "response": []
+        },
+        {
+          "name": "Track - Event with Custom Timestamp",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_006\",\n  \"event\": \"user viewed features page\",\n  \"metadata\": {\n    \"page\": \"/features\",\n    \"scroll_depth\": 75\n  },\n  \"timestamp\": \"2026-06-20T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/track",
+              "host": ["{{base_url}}"],
+              "path": ["track"]
+            },
+            "description": "Track event with custom timestamp (ISO format)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Analytics - All Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["analytics"]
+            },
+            "description": "Get all analytics: total events, events per user, most active users"
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - Last 7 Days",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/analytics?from=2026-06-20&to=2026-06-27",
+              "host": ["{{base_url}}"],
+              "path": ["analytics"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-06-20"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-06-27"
+                }
+              ]
+            },
+            "description": "Get analytics filtered by date range (last 7 days)"
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - Last 30 Days",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/analytics?from=2026-05-28&to=2026-06-27",
+              "host": ["{{base_url}}"],
+              "path": ["analytics"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-05-28"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-06-27"
+                }
+              ]
+            },
+            "description": "Get analytics for the last 30 days"
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - Single Day",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/analytics?from=2026-06-25&to=2026-06-25",
+              "host": ["{{base_url}}"],
+              "path": ["analytics"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-06-25"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-06-25"
+                }
+              ]
+            },
+            "description": "Get analytics for a specific single day"
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - From Date Only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/analytics?from=2026-06-01",
+              "host": ["{{base_url}}"],
+              "path": ["analytics"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-06-01"
+                }
+              ]
+            },
+            "description": "Get analytics from a specific date to today"
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - To Date Only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/analytics?to=2026-06-27",
+              "host": ["{{base_url}}"],
+              "path": ["analytics"],
+              "query": [
+                {
+                  "key": "to",
+                  "value": "2026-06-27"
+                }
+              ]
+            },
+            "description": "Get analytics up to a specific date"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Semantic Search",
+      "item": [
+        {
+          "name": "Search - Pricing Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=pricing%20page%20browsing&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "pricing page browsing"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Search for events related to pricing page browsing"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Billing Payment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=billing%20and%20payment&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "billing and payment"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Search for payment/billing related events"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Documentation Learning",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=documentation%20learning&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "documentation learning"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Search for learning/documentation events"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - User Login Activity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=user%20login%20activity&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "user login activity"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Search for login related events"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Dashboard Creation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=dashboard%20creation&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "dashboard creation"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Search for dashboard related events"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Trial Signup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=trial%20signup&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "trial signup"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Search for trial signup events"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - All (No Filter)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=user&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "user"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Broad search for 'user' related events"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Single Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search?query=checkout&limit=1",
+              "host": ["{{base_url}}"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "checkout"
+                },
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Search for checkout events (limited to 1 result)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Similar Users",
+      "item": [
+        {
+          "name": "Similar Users - user_001 (Pricing Browser)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_001&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_001"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Find users with similar behavior to user_001 (pricing browser)"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - user_002 (Similar Pricing)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_002&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_002"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Find users similar to user_002"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - user_003 (Documentation Reader)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_003&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_003"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Find users with similar behavior to user_003 (documentation reader)"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - user_004 (Dashboard Creator)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_004&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_004"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Find users similar to user_004 (dashboard creator)"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - user_005 (Checkout Converter)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_005&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_005"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Find users similar to user_005 (checkout converter)"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - Top 3 Only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_001&limit=3",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_001"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Find top 3 most similar users"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - Single Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_001&limit=1",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_001"
+                },
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Find most similar user to user_001"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - Max Results (20)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_001&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_001"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Find up to 20 most similar users (max limit)"
+          },
+          "response": []
+        },
+        {
+          "name": "Similar Users - Non-existent User (Error Case)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/similar-users?userId=user_999&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["similar-users"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "user_999"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Test error handling - user with no events"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
